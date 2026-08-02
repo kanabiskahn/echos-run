@@ -1,0 +1,26 @@
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg
+export.cfg
+.import/
+*.tmp
+*.temp
+
+# Godot export / builds (keep web/ for site build if you choose)
+# Uncomment if you don't want exports in git:
+# build/
+# dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
