@@ -1,16 +1,18 @@
 # Godot 4
 .godot/
+.nomedia
 *.translation
 export_presets.cfg
 export.cfg
+export_credentials.cfg
 .import/
 *.tmp
 *.temp
 
-# Godot export / builds (keep web/ for site build if you choose)
-# Uncomment if you don't want exports in git:
-# build/
-# dist/
+# Mono
+.mono/
+data_*/
+mono_crash.*.json
 
 # OS / editor
 .DS_Store
