@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Echo’s Run — race through The Deep. Firefly Medium Arcade." />
+  <title>Echo’s Run — Firefly Medium Arcade</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="top">
+      <a class="back" href="https://fireflymedium.com/" rel="noopener">← Firefly Medium</a>
+      <div class="titles">
+        <p class="tag">The Deep · Arcade</p>
+        <h1>Echo’s Run</h1>
+      </div>
+      <a class="back home" href="https://github.com/kanabiskahn/echos-run" rel="noopener">GitHub</a>
+    </header>
+
+    <div class="hud" id="hud" aria-live="polite">
+      <span>Lvl <strong id="hud-level">1</strong>/5</span>
+      <span>Score <strong id="hud-score">0</strong></span>
+      <span>Totems <strong id="hud-totems">0</strong></span>
+      <span>Time <strong id="hud-time">0.0</strong>s</span>
+      <span>Boost <strong id="hud-boost">100</strong>%</span>
+      <span class="hud-week">Week <strong id="hud-week">—</strong></span>
+      <span>Obj <strong id="hud-obj">0</strong>/<span id="hud-obj-max">0</span></span>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Echo’s Run game canvas"></canvas>
+      <div class="toast" id="toast" hidden></div>
+
+      <div class="overlay" id="overlay">
+        <div class="panel" id="panel">
+          <h2 id="panel-title">Echo’s Run</h2>
+          <p id="panel-body">
+            One continuous run through <strong>5 levels</strong>.
+            Hit any exit gate (A·B·C) to advance. Collect totems for score.
+            Everything is scored when you finish.
+          </p>
+
+          <div id="week-box" class="week-box">
+            <p class="mode-label">This week’s challenge</p>
+            <ul id="week-list" class="week-list"></ul>
+          </div>
+
+          <ul class="controls" id="controls-list">
+            <li><strong>Move</strong> <kbd>A</kbd>/<kbd>D</kbd> · <strong>Jump</strong> <kbd>Space</kbd> or <kbd>W</kbd> (release early = short hop) · <strong>Run</strong> <kbd>Shift</kbd> · <strong>Boost</strong> hold <kbd>E</kbd></li>
+            <li><strong>Ladders</strong> <kbd>W</kbd>/<kbd>S</kbd> climb · <kbd>Space</kbd> hop off</li>
+            <li><strong>Mouse</strong> click = jump · hold click + aim = move · hold right = boost · middle = run</li>
+          </ul>
+
+          <div class="exit-times" id="exit-times" hidden></div>
+
+          <div id="initials-box" class="initials-box" hidden>
+            <p class="mode-label">Sign the board</p>
+            <p class="initials-hint">Three letters — classic arcade style</p>
+            <div class="initials-row" id="initials-row" aria-label="Initials">
+              <button type="button" class="init-slot" data-i="0" id="init-0">A</button>
+              <button type="button" class="init-slot" data-i="1" id="init-1">A</button>
+              <button type="button" class="init-slot" data-i="2" id="init-2">A</button>
+            </div>
+            <p class="initials-hint">Click a letter to change · or type A–Z</p>
+            <button type="button" class="btn" id="btn-submit-score">Submit score</button>
+          </div>
+
+          <button type="button" class="btn" id="btn-start">Play</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="touch" id="touch" hidden>
+      <button type="button" data-act="left" aria-label="Left">◀</button>
+      <button type="button" data-act="jump" aria-label="Jump">▲</button>
+      <button type="button" data-act="right" aria-label="Right">▶</button>
+      <button type="button" data-act="down" aria-label="Down">▼</button>
+      <button type="button" data-act="run" aria-label="Run">RUN</button>
+      <button type="button" data-act="boost" aria-label="Boost">BOOST</button>
+    </div>
+
+    <section class="ladder" aria-labelledby="ladder-title">
+      <h2 id="ladder-title">Top 10 leaderboards</h2>
+      <div class="ladder-cols ladder-cols-3">
+        <div>
+          <h3>High score</h3>
+          <p class="ladder-sub">Collection points</p>
+          <ol id="ladder-score" class="board"></ol>
+        </div>
+        <div>
+          <h3>Quickness</h3>
+          <p class="ladder-sub">Fastest full run</p>
+          <ol id="ladder-time" class="board"></ol>
+        </div>
+        <div>
+          <h3>Objectives + time</h3>
+          <p class="ladder-sub">Weekly challenge</p>
+          <ol id="ladder-weekly" class="board"></ol>
+        </div>
+      </div>
+      <p class="hint">
+        Finish all 5 levels, then sign with 3 letters. Top 10 per board.
+        Weekly board is for the current week only. Stored on this browser until a shared online board is added.
+      </p>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

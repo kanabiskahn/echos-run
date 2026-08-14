@@ -1,21 +1,16 @@
 # Echo’s Run
 
-Browser race-platformer set in **The Deep** (Firefly Medium / Exstinton).
+Browser race-platformer set in **The Deep** (Firefly Medium / Exstinton).  
+Now a **2.5D Three.js** run — same loop, bigger world.
 
 **GitHub:** [kanabiskahn/echos-run](https://github.com/kanabiskahn/echos-run)  
-**Studio:** Firefly Medium · Ryan Harris  
+**Studio:** Firefly Medium · Ryan Harris
 
 ---
 
 ## Play (local)
 
-Open the web build:
-
-```text
-web/index.html
-```
-
-Or from this folder:
+ES modules + Three.js — serve the folder (don’t open the HTML as a file):
 
 ```powershell
 npx --yes serve web -p 5174
@@ -29,29 +24,39 @@ Then visit http://localhost:5174
 
 ```text
 echos-run/
-├── web/                 # Current HTML5 game (site-ready)
+├── web/                 # Current Three.js game (site-ready)
 │   ├── index.html
-│   ├── game.js
-│   └── game.css
-├── .gitignore           # Godot-friendly
+│   ├── game.css
+│   ├── src/
+│   │   ├── game.js      # loop, physics, input, boards
+│   │   ├── levels.js    # 5 shafts + new hazards
+│   │   └── scene.js     # Three.js world, Echo, FX
+│   └── legacy/          # previous 2D canvas build
+├── .gitignore
 └── README.md
 ```
 
 **Website use:** copy or sync `web/` into the Firefly Medium site at  
 `Website/games/echos-run/`  
-(or host this repo via GitHub Pages and link from the arcade).
+(keep the site chrome in that copy’s `index.html`).
 
 ---
 
 ## What’s in the game
 
-- 5 vertical levels, exits A · B · C  
-- Run, boost, ladders  
-- Totems → score; full run → top 10 boards (3-letter tag)  
-- Weekly objectives  
-- Keyboard + mouse + touch  
+- 9 tall caverns in **The Deep**, exits A · B · C (high, shuffled each run)
+- Low-poly Echo, bioluminescent lighting, fog, spores, bloom
+- Run, boost, ladders, **air-jump**
+- Moving shelves, crumbling rock, spore sentries, bounce springs
+- Totems → score · glowcaps → score + boost
+- Pickup combo bonus
+- Weekly objectives (includes glowcaps / springs)
+- Keyboard + mouse + touch
+- Top 10 boards (3-letter tag)
 
-**Planned:** Godot port, fungus/mushroom collectibles, more levels / random levels, Deep story hooks.
+**Still planned:** shared online board, more shafts / seeded runs, Deep story hooks.
+
+The old 2D canvas build is in `web/legacy/`.
 
 ---
 
@@ -60,9 +65,3 @@ echos-run/
 © Firefly Medium. All rights reserved.  
 Game, characters, and The Deep / Exstinton lore are original IP.  
 No open-source license is granted unless added later in writing.
-
----
-
-## Godot (next)
-
-When the Godot project lands, keep it at the repo root (or `godot/`) and export web builds into `web/` for the site.
